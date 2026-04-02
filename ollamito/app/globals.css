@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #1c1917;
+  --color-cream: #f9f8f6;
+  --color-sand: #e7e5e4;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a8a29e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #78716c;
+}
+
+/* Markdown prose styling overrides */
+.prose-chat {
+  --tw-prose-body: #1c1917;
+  --tw-prose-headings: #1c1917;
+  --tw-prose-links: #1c1917;
+  --tw-prose-code: #1c1917;
+  --tw-prose-pre-bg: #292524;
+  --tw-prose-pre-code: #f5f5f4;
+}
+
+.prose-chat pre {
+  border-radius: 2px;
+  border: 1px solid #e7e5e4;
+}
+
+.prose-chat code {
+  font-size: 0.85em;
+}
+
+.prose-chat p {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+/* Assistant message prose */
+.prose-assistant {
+  --tw-prose-body: #fafaf9;
+  --tw-prose-headings: #fafaf9;
+  --tw-prose-links: #fafaf9;
+  --tw-prose-bold: #fafaf9;
+  --tw-prose-code: #fafaf9;
+  --tw-prose-pre-bg: rgba(0, 0, 0, 0.3);
+  --tw-prose-pre-code: #f5f5f4;
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Typing indicator */
+@keyframes blink {
+  0%, 80%, 100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: blink 1.4s infinite both;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
