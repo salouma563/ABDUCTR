@@ -242,7 +242,10 @@ export function ChatInterface() {
           if (message.type === "form") {
             return (
               <div key={message.id} className="flex justify-start animate-fade-in-up">
-                <div className="max-w-[90%] md:max-w-[75%] lg:max-w-[65%]">
+                <div className="w-full max-w-[95%] md:max-w-[80%] lg:max-w-[65%]">
+                  <span className="block text-[10px] uppercase tracking-widest text-white/40 mb-2 ml-1">
+                    Assistant -- Inline Form
+                  </span>
                   <LeadSearchForm onSubmit={handleFormSubmit} disabled={isLoading} />
                 </div>
               </div>
@@ -251,10 +254,15 @@ export function ChatInterface() {
 
           if (message.type === "lead-card" && message.leadData) {
             return (
-              <div key={message.id} className="animate-fade-in-up space-y-4">
-                {message.leadData.map((lead, idx) => (
-                  <LeadCard key={idx} lead={lead} />
-                ))}
+              <div key={message.id} className="flex justify-start animate-fade-in-up">
+                <div className="w-full max-w-[95%] md:max-w-[85%] lg:max-w-[75%] space-y-3">
+                  <span className="block text-[10px] uppercase tracking-widest text-white/40 ml-1">
+                    Lead Results
+                  </span>
+                  {message.leadData.map((lead, idx) => (
+                    <LeadCard key={idx} lead={lead} />
+                  ))}
+                </div>
               </div>
             );
           }
